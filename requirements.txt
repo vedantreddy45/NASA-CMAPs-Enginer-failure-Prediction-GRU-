@@ -1,0 +1,11 @@
+# required python libraries & dependencies
+
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+torch
+jupyter
+ipykernel
+kaggle

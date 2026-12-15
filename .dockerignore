@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+**/__pycache__/
+*.pyc
+.ipynb_checkpoints/
+notebooks/
+data/processed/
+.env
+.env.*

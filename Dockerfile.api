@@ -1,0 +1,24 @@
+FROM python:3.14-slim
+
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+COPY requirements-api.txt .
+
+RUN pip install --no-cache-dir \
+    -r requirements-api.txt \
+    --extra-index-url https://download.pytorch.org/whl/cpu
+
+COPY src/ src/
+COPY api/ api/
+
+COPY artifacts/model_config.json artifacts/
+COPY artifacts/preprocessing_config.json artifacts/
+COPY artifacts/scaler_FD001.pkl artifacts/
+COPY artifacts/best_gru_FD001.pth artifacts/
+
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

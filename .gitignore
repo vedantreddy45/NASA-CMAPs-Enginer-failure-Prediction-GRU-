@@ -1,0 +1,23 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+data/raw/
+data/processed/
+
+# Model artifacts
+artifacts/
+
+# Credentials
+.env
+kaggle.json
+
+# IDE
+.vscode/

@@ -1,0 +1,24 @@
+FROM python:3.14-slim
+
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+COPY requirements-dashboard.txt .
+
+RUN pip install --no-cache-dir \
+    -r requirements-dashboard.txt
+
+COPY dashboard/ dashboard/
+COPY .streamlit/ .streamlit/
+
+COPY artifacts/model_config.json artifacts/
+COPY artifacts/preprocessing_config.json artifacts/
+COPY artifacts/model_comparison_FD001.csv artifacts/
+
+COPY data/raw/CMaps/test_FD001.txt data/raw/CMaps/
+
+EXPOSE 8501
+
+CMD ["python", "-m", "streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
